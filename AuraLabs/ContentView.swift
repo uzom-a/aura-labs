@@ -38,6 +38,8 @@ struct ContentView: View {
                     VStack(spacing: 28) {
                         auraLabsLogo
                         journalSection
+                        Divider()
+                        moodChartSection
                     }
                     .padding()
                 }
