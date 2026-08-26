@@ -6,12 +6,41 @@ struct ContentView: View {
     @State var passcode = ""
     @State var isUnlocked = false
 
+    // Journal
+    @State var selectedEmoji = ""
+    @State var journalEntry = ""
+
+    // Saved Entries
+    @State var emojiCounts: [String: Int] = [
+        "😊": 0,
+        "😢": 0,
+        "😡": 0,
+        "😴": 0,
+        "😰": 0
+    ]
+
+    @State var entryDates: Set<Int> = []
+
     let correctPasscode = "1234"
+
+    let emojis = [
+        "😊",
+        "😢",
+        "😡",
+        "😴",
+        "😰"
+    ]
 
     var body: some View {
         NavigationStack {
             if isUnlocked {
-                Text("Unlocked!")
+                ScrollView {
+                    VStack(spacing: 28) {
+                        auraLabsLogo
+                        journalSection
+                    }
+                    .padding()
+                }
             } else {
                 passcodeView
             }
