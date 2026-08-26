@@ -40,6 +40,8 @@ struct ContentView: View {
                         journalSection
                         Divider()
                         moodChartSection
+                        Divider()
+                        calendarSection
                     }
                     .padding()
                 }
